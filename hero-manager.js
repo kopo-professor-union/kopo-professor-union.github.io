@@ -1,0 +1,18 @@
+(()=>{
+'use strict';
+const c=window.unionClient;if(!c)return;
+const b=c.storage.from('union-hero'),fallback='assets/84cc8e1bb1bf93ba.jpg',defaults={image_path:null,title:'교수임금 가로채기 사건 규탄 대회',caption:'현장에서 함께'},url=p=>p?b.getPublicUrl(p).data.publicUrl:fallback;
+async function read(){const {data,error}=await c.from('union_homepage_settings').select('image_path,title,caption,updated_at').eq('id',1).single();if(error)throw error;return data;}
+function paint(fig,d,src=url(d.image_path)){const img=fig.querySelector('img');img.alt=d.title;img.onerror=()=>{img.onerror=null;img.src=fallback;};img.src=src;fig.querySelector('figcaption span').textContent=d.caption;fig.querySelector('figcaption strong').textContent=d.title;}
+const main=document.querySelector('main .hero > .hero-image');if(main)read().then(d=>paint(main,d)).catch(()=>{});
+const form=document.querySelector('#hero-form');if(!form)return;
+const preview=document.querySelector('#hero-preview'),status=document.querySelector('#hero-status'),file=form.elements.namedItem('image'),title=form.elements.namedItem('title'),caption=form.elements.namedItem('caption'),types={'image/jpeg':'jpg','image/png':'png','image/webp':'webp'};let current=null,objectURL=null,busy=false;const say=s=>status.textContent=s;
+function validate(f){if(!Object.hasOwn(types,f.type)||!f.size||f.size>5242880)throw Error('JPG, PNG, WEBP 이미지(5MB 이하)를 선택하세요.');}
+function release(){if(objectURL){URL.revokeObjectURL(objectURL);objectURL=null;}}
+function show(d){release();current=d;file.value='';title.value=d.title;caption.value=d.caption;paint(preview,d);}
+function lock(v){busy=v;for(const el of form.elements)el.disabled=v;}
+function previewInput(){if(!current||busy)return;release();let src=url(current.image_path);if(file.files[0]){try{validate(file.files[0]);objectURL=URL.createObjectURL(file.files[0]);src=objectURL;}catch(e){say(e.message);file.value='';}}paint(preview,{title:title.value,caption:caption.value},src);}
+file.addEventListener('change',previewInput);title.addEventListener('input',previewInput);caption.addEventListener('input',previewInput);
+async function persist(restore){if(!current||busy)return;lock(true);try{const p=await window.unionProfile();if(p?.role!=='admin')throw Error('관리자 권한이 필요합니다.');const d=restore?{...defaults}:{image_path:current.image_path,title:title.value.trim(),caption:caption.value.trim()};if(!d.title||d.title.length>200||d.caption.length>100)throw Error('제목은 1~200자, 설명은 100자 이하로 입력하세요.');if(!restore&&file.files[0]){const f=file.files[0];validate(f);const bitmap=await createImageBitmap(f);bitmap.close();const path='hero/'+crypto.randomUUID()+'.'+types[f.type];say('이미지를 업로드하고 있습니다.');const {error}=await b.upload(path,f,{contentType:f.type,upsert:false,cacheControl:'3600'});if(error)throw Error('이미지를 업로드하지 못했습니다.');d.image_path=path;}const {data,error}=await c.from('union_homepage_settings').update({...d,updated_at:new Date().toISOString()}).eq('id',1).eq('updated_at',current.updated_at).select('image_path,title,caption,updated_at').maybeSingle();if(error||!data)throw Error('저장 실패 또는 다른 관리자의 수정이 감지되었습니다. 새로고침 후 다시 시도하세요.');show(data);say(restore?'기본 이미지로 복원했습니다.':'저장했습니다. 메인페이지에 반영됩니다.');}catch(e){say(e.message||'저장에 실패했습니다.');}finally{lock(false);}}
+form.addEventListener('submit',e=>{e.preventDefault();persist(false);});document.querySelector('#hero-reset').addEventListener('click',()=>{if(confirm('기본 이미지와 문구로 복원할까요?'))persist(true);});lock(true);(async()=>{try{const p=await window.unionProfile();if(p?.role!=='admin')return;show(await read());lock(false);say('현재 설정을 불러왔습니다.');}catch{say('이미지 설정을 읽지 못했습니다. 새로고침 후 다시 시도하세요.');}})();
+})();
