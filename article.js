@@ -29,6 +29,7 @@
   if(Object.hasOwn(imageTypes,ext)){
    const figure=document.createElement('figure');figure.className='article-attachment-image';
    const token=inlineTokens.find(n=>n.dataset.fileId===file.id);
+   if(token&&['25','50','75','100'].includes(token.dataset.width)){figure.style.width=token.dataset.width+'%';figure.style.marginInline='auto';}
    const note=document.createElement('p');note.className='article-image-status';note.textContent='이미지를 불러오는 중입니다.';
    note.setAttribute('role','status');
    const link=document.createElement('a');link.className='article-image-link';link.target='_blank';link.rel='noopener noreferrer';link.hidden=true;
