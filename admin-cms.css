@@ -3,3 +3,26 @@
 @media(max-width:768px){.cms-layout{display:block}.cms-nav{position:static;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-bottom:18px;padding:8px}.cms-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.cms-main .account-form{padding:12px}.cms-editor{min-height:240px;padding:10px}.cms-savebar{justify-content:stretch}.cms-savebar button{flex:1 1 100px}.cms-filters select{flex:1 1 130px}.cms-row>div:first-child{flex-basis:100%}}
 
 .cms-editor [data-file-id] img{display:block;max-width:100%;width:100%;height:auto}.cms-editor [data-file-id]{vertical-align:middle;cursor:pointer}.cms-main dialog img{display:block;height:auto;margin-inline:auto}
+
+/* Compact editor: preserve shared colors, reserve space for writing. */
+#post-form .cms-editor-shell{border:1px solid #b8c6bc;border-radius:9px;min-width:0;background:#fff}
+#post-form .cms-toolbar{display:flex;flex-direction:column;gap:4px;background:#f6f8f6;border:0;border-bottom:1px solid var(--line);border-radius:8px 8px 0 0;padding:6px}
+#post-form .cms-toolrow{display:flex;align-items:center;flex-wrap:wrap;gap:2px;min-width:0}
+#post-form .cms-toolrow-primary{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) minmax(0,1fr);gap:6px}
+#post-form .cms-toolgroup{display:flex;align-items:center;gap:0;min-width:0}
+#post-form .cms-toolbar button{display:inline-flex;justify-content:center;align-items:center;flex:none;width:44px;height:44px;min-height:44px;padding:0;background:transparent;border:1px solid transparent;border-radius:6px;color:var(--ink)}
+#post-form .cms-toolbar button:hover,#post-form .cms-toolbar button[aria-pressed=true]{background:#e4ede7;border-color:#c6d8cc}
+#post-form .cms-toolbar button:focus-visible,#post-form .cms-more-tools summary:focus-visible{outline:2px solid var(--ink);outline-offset:-2px}
+#post-form .cms-toolbar select{width:100%;height:44px;min-height:44px;margin:0;padding:5px 6px;border-radius:6px;background:#fff;font-size:14px}
+#post-form .cms-more-tools summary{display:flex;align-items:center;min-height:44px;cursor:pointer;font-size:13px;font-weight:600;color:var(--ink);padding:0 8px;list-style:none}
+#post-form .cms-more-tools summary::-webkit-details-marker{display:none}
+#post-form .cms-more-tools summary::after{content:'+';margin-left:8px;font-size:19px}
+#post-form .cms-more-tools[open] summary::after{content:'−'}
+#post-form .cms-image-size:has(select:disabled){display:none}
+#post-form .cms-image-size select{max-width:180px}
+#post-form #rich-editor{border:0;border-radius:0 0 8px 8px;min-height:360px;padding:20px;font-size:16px;line-height:1.8;outline:none}
+#post-form .cms-editor-shell:focus-within{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
+#post-form #rich-editor:empty::before{content:attr(data-placeholder);color:#68756f;pointer-events:none}
+#post-form .cms-savebar{position:static;gap:8px;padding:14px 0 0;z-index:auto}
+#post-form .cms-savebar button{font-size:15px;border-radius:6px}
+@media(max-width:768px){#post-form{padding:10px}#post-form .cms-toolbar{padding:4px;gap:2px}#post-form .cms-toolrow{gap:0}#post-form #rich-editor{min-height:320px;padding:12px}#post-form .cms-savebar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}#post-form .cms-savebar button{min-width:0;width:100%;font-size:14px;padding:8px 4px;min-height:44px}}
