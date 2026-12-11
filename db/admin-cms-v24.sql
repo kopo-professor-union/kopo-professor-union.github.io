@@ -1,11 +1,12 @@
 begin;
-alter table public.union_posts add column if not exists body_html text check(length(body_html)<=200000), add column if not exists deleted_at timestamptz;
+alter table public.union_posts add column if not exists body_html text check(length(body_html)<=200000), add column if not exists deleted_at timestamptz, add column if not exists purging boolean not null default false;
 alter table public.union_files add column if not exists is_pending boolean not null default false, add column if not exists deleted_at timestamptz;
 alter policy posts_read on public.union_posts using (public.union_role()='admin' or (deleted_at is null and published and (visibility='public' or public.union_role()='member')));
 alter policy files_read on public.union_files using (public.union_role()='admin' or (not is_pending and deleted_at is null and exists(select 1 from public.union_posts p where p.id=union_files.post_id)));
 alter policy union_storage_read on storage.objects using (bucket_id='union-files' and (public.union_role()='admin' or exists(select 1 from public.union_files f where f.path=objects.name and not f.is_pending and f.deleted_at is null)));
 create index if not exists union_posts_admin_status_idx on public.union_posts(deleted_at,created_at desc);
 create index if not exists union_files_post_idx on public.union_files(post_id);
+grant update on public.union_files to authenticated;
 create policy files_admin_update on public.union_files for update to authenticated using(public.union_role()='admin') with check(public.union_role()='admin');
 create or replace function public.union_save_post_v24(p_id uuid,p_expected timestamptz,p_title text,p_body text,p_html text,p_board text,p_publish boolean,p_activate uuid[],p_remove uuid[])
 returns timestamptz language plpgsql security invoker set search_path='' as $$
