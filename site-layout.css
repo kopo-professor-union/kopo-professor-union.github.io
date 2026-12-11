@@ -147,3 +147,5 @@ footer{padding-top:32px;padding-bottom:32px;border-top:1px solid var(--line);fon
 #article-files .article-image-link:focus-visible{outline:2px solid currentColor;outline-offset:4px}
 #article-files .article-image-status{overflow-wrap:anywhere;font-size:inherit;margin:0 0 8px}
 #article-files .file-button{overflow-wrap:anywhere;white-space:normal}
+
+#article-body .article-attachment-image{margin:16px 0;max-width:100%;min-width:0}#article-body .article-image-link{display:block;width:fit-content;max-width:100%;margin-inline:auto;cursor:zoom-in}#article-body .article-image-link img{display:block;width:auto;height:auto;max-width:100%;object-fit:contain}#article-body .article-image-link[hidden],#article-body .article-image-status[hidden]{display:none}#article-body table{max-width:100%;overflow-wrap:anywhere}#article-body p:empty{min-height:1em}
