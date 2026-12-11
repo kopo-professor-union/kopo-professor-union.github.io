@@ -7,7 +7,7 @@
  window.unionLoadPosts=async()=>{
   const response=await fetch('posts.json');if(!response.ok)throw Error('기존 글을 읽을 수 없습니다.');
   const stored=await response.json();
-  const {data,error}=await client.from('union_posts').select('id,title,body,board,created_at,visibility,published').order('created_at',{ascending:false});
+  const {data,error}=await client.from('union_posts').select('id,title,body,board,created_at,visibility,published').is('deleted_at',null).order('created_at',{ascending:false});
   if(error)throw Error('게시글 연결에 실패했습니다. 잠시 후 다시 시도해 주세요.');
   return [...(data||[]).map(p=>({id:p.id,remote:true,title:p.title,text:p.body,board:p.board,category:boardNames[p.board],date:p.created_at.slice(0,10).replaceAll('-','.'),visibility:p.visibility,published:p.published})),...stored];
  };
