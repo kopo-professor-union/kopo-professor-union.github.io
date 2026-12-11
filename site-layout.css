@@ -138,3 +138,12 @@ footer{padding-top:32px;padding-bottom:32px;border-top:1px solid var(--line);fon
  footer{padding-top:28px;padding-bottom:28px;gap:16px}
  .footer-links{font-size:14px;gap:12px 16px}
 }
+
+/* Article attachments: retain original proportions and existing download controls. */
+#article-files .article-attachment-image{margin:0 0 8px;max-width:100%;min-width:0}
+#article-files .article-image-link{display:block;width:fit-content;max-width:100%;margin-inline:auto;cursor:zoom-in}
+#article-files .article-image-link[hidden],#article-files .article-image-status[hidden]{display:none}
+#article-files .article-image-link img{display:block;width:auto;height:auto;max-width:100%;max-height:none;object-fit:contain}
+#article-files .article-image-link:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+#article-files .article-image-status{overflow-wrap:anywhere;font-size:inherit;margin:0 0 8px}
+#article-files .file-button{overflow-wrap:anywhere;white-space:normal}
