@@ -29,3 +29,9 @@ Development branch: feature/admin-cms-v2.4. Production main and live database un
 - Native editing commands require browser compatibility verification, especially Android selection/undo and table behavior. No Quill dependency introduced.
 - Confirm file deletion/retry, orphan upload cleanup, trash restore/permanent delete on test data, and attachment previews across browsers before merge.
 - Apply migration before or in coordination with frontend deployment; old clients must be considered. Review existing orphan objects before tightening storage policy. No production data deletion performed.
+
+## Follow-up: live PostgreSQL rollback integration
+- Existing schema: 12/12 assertions passed for admin CRUD, attachment metadata, anonymous visibility, non-admin update denial, cascade and rollback.
+- Candidate migration: 14/14 assertions passed in a temporary subtransaction: DDL, admin role, draft, save RPC, rich HTML, attachment activation, stale revision rejection, public read, unauthorized RPC rejection, logical attachment removal, hidden removed attachment, hidden trash, restore, rollback.
+- Existing-data RLS comparison before/after temporary migration: anonymous 77 posts / 74 file records / 74 storage objects; simulated admin 105 / 100 / 100, unchanged. No production migration committed.
+- Browser context unavailable in this mobile conversation; local network cannot resolve professor.or.kr. No real login or Storage HTTP upload test. Browser editor tests and authenticated UI remain mandatory before release. Main has independent save-button hotfix and must be reconciled before merge.
